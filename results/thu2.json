@@ -1,0 +1,82 @@
+{
+  "name": "thu2",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giảm xuống 100 ảnh CARLA ban ngày đã lọc bỏ ảnh bus chắn ngang đường (synth_exclude.txt, night=0, min_car=1) và lặp ảnh thật real=2 để giảm lệch domain.",
+    "real": 2,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 60,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "cpu",
+  "train_seconds": 922,
+  "labels": "bac70aa0ac22",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 8,
+        "fp": 11,
+        "ap50": 31.9,
+        "recall": 32.0,
+        "precision": 42.1
+      },
+      "car": {
+        "support": 104,
+        "tp": 67,
+        "fp": 14,
+        "ap50": 69.6,
+        "recall": 64.4,
+        "precision": 82.7
+      },
+      "all": {
+        "support": 129,
+        "tp": 75,
+        "fp": 25,
+        "ap50": 50.8,
+        "recall": 58.1,
+        "precision": 75.0
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 99.5,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 2,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 91.7
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 3,
+        "ap50": 99.8,
+        "recall": 97.9,
+        "precision": 94.0
+      }
+    }
+  }
+}

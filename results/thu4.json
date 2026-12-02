@@ -1,0 +1,94 @@
+{
+  "name": "thu4",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp augmentation nâng cao: đổi phong cách FDA từ real_train và dán thêm car/person cho 80 ảnh CARLA ban ngày, cùng mosaic/mixup ở imgsz=640 với real=3.",
+    "real": 3,
+    "synth": {
+      "count": 80,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_v": 0.2,
+      "scale": 0.3,
+      "mosaic": 0.5,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 1,
+      "paste_person": 1
+    },
+    "iterations": 600,
+    "imgsz": 640,
+    "freeze": 8
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 80,
+    "augmented": 80
+  },
+  "device": "cpu",
+  "train_seconds": 2502,
+  "labels": "bac70aa0ac22",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 14,
+        "fp": 11,
+        "ap50": 46.2,
+        "recall": 56.0,
+        "precision": 56.0
+      },
+      "car": {
+        "support": 104,
+        "tp": 77,
+        "fp": 18,
+        "ap50": 79.2,
+        "recall": 74.0,
+        "precision": 81.1
+      },
+      "all": {
+        "support": 129,
+        "tp": 91,
+        "fp": 29,
+        "ap50": 62.7,
+        "recall": 70.5,
+        "precision": 75.8
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 2,
+        "ap50": 99.6,
+        "recall": 100.0,
+        "precision": 91.7
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 2,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 96.0
+      }
+    }
+  }
+}
